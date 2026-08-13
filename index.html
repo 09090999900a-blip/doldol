@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>character keycaps</title>
+
+
+    <style>
+
+        /* ========================================
+           기본 설정
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+
+            width: 100%;
+            min-height: 100%;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 50% 20%,
+                    #ffffff 0%,
+                    #f5f5f5 45%,
+                    #dddddd 100%
+                );
+
+            font-family:
+                Arial,
+                "Noto Sans KR",
+                sans-serif;
+
+            user-select: none;
+
+            overflow-x: hidden;
+        }
+
+
+        /* ========================================
+           전체 사이트
+        ======================================== */
+
+        .site {
+
+            width: min(1000px, 94vw);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+        /* ========================================
+           제목
+        ======================================== */
+
+        .title {
+
+            margin: 0 0 12px;
+
+            color: #222222;
+
+            font-size:
+                clamp(30px, 5vw, 58px);
+
+            font-weight: 800;
+
+            letter-spacing: -2px;
+
+            text-align: center;
+
+            text-shadow:
+                0 3px 0 rgba(255,255,255,0.9),
+                0 8px 20px rgba(0,0,0,0.08);
+        }
+
+
+        .subtitle {
+
+            margin: 0 0 40px;
+
+            color: #888888;
+
+            font-size: 14px;
+
+            text-align: center;
+        }
+
+
+        /* ========================================
+           키보드 본체
+        ======================================== */
+
+        .keyboard {
+
+            width: 100%;
+
+            padding:
+                35px 40px 45px;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 16px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #eeeeee,
+                    #d3d3d3
+                );
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 30px 60px rgba(0,0,0,0.18),
+                inset 0 2px 0 rgba(255,255,255,0.9),
+                inset 0 -3px 8px rgba(0,0,0,0.08);
+        }
+
+
+        /* ========================================
+           각각의 줄
+        ======================================== */
+
+        .key-row {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 16px;
+        }
+
+
+        /*
+         * 두 번째 줄
+         * 실제 키보드처럼 살짝 오른쪽
+         */
+
+        .row-middle {
+
+            padding-left: 35px;
+        }
+
+
+        /*
+         * 세 번째 줄
+         *
+         * X 하나만 있으므로
+         * 별도의 padding을 주지 않는다.
+         *
+         * justify-content: center 때문에
+         * 정확히 중앙에 위치한다.
+         */
+
+        .row-bottom {
+
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+
+        /* ========================================
+           기본 키캡
+        ======================================== */
+
+        .keycap {
+
+            position: relative;
+
+            width: 130px;
+            height: 130px;
+
+            flex-shrink: 0;
+
+            padding: 0;
+
+            border: none;
+
+            border-radius: 22px;
+
+            background: #ffffff;
+
+            cursor: pointer;
+
+            /*
+             * 기본 그림자
+             */
+
+            box-shadow:
+                0 10px 0 #aaaaaa,
+                0 18px 25px rgba(0,0,0,0.14);
+
+            transform:
+                translateY(0)
+                scale(1);
+
+            transition:
+                transform 0.07s ease-out,
+                box-shadow 0.07s ease-out;
+
+            -webkit-tap-highlight-color: transparent;
+
+            touch-action: manipulation;
+        }
+
+
+        /* ========================================
+           마우스를 올렸을 때
+        ======================================== */
+
+        .keycap:hover {
+
+            transform:
+                translateY(-3px)
+                scale(1);
+        }
+
+
+        /* ========================================
+           눌렸을 때
+        ======================================== */
+
+        .keycap.pressed {
+
+            transform:
+                translateY(8px)
+                scale(0.96);
+        }
+
+
+        /* ========================================
+           ★ 키캡별 그림자 색
+        ======================================== */
+
+
+        /* Q */
+
+        .key-q {
+
+            box-shadow:
+                0 10px 0 #8f9dca,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-q.pressed {
+
+            box-shadow:
+                0 2px 0 #6b76b9,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* W */
+
+        .key-w {
+
+            box-shadow:
+                0 10px 0 #8ed0db,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-w.pressed {
+
+            box-shadow:
+                0 2px 0 #79d8f0,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* E */
+
+        .key-e {
+
+            box-shadow:
+                0 10px 0 #429266,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-e.pressed {
+
+            box-shadow:
+                0 2px 0 #155839,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* R */
+
+        .key-r {
+
+            box-shadow:
+                0 10px 0 #632727,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-r.pressed {
+
+            box-shadow:
+                0 2px 0 #803131,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* T */
+
+        .key-t {
+
+            box-shadow:
+                0 10px 0 #bdb586,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-t.pressed {
+
+            box-shadow:
+                0 2px 0 #b7bd86,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* A */
+
+        .key-a {
+
+            box-shadow:
+                0 10px 0 #d08b75,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-a.pressed {
+
+            box-shadow:
+                0 2px 0 #d08b75,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* S */
+
+        .key-s {
+
+            box-shadow:
+                0 10px 0 #910f0f,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-s.pressed {
+
+            box-shadow:
+                0 2px 0 #7c1414,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* D */
+
+        .key-d {
+
+            box-shadow:
+                0 10px 0 #1d3b9c,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-d.pressed {
+
+            box-shadow:
+                0 2px 0 #2c3583,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* F */
+
+        .key-f {
+
+            box-shadow:
+                0 10px 0 #eea63a,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-f.pressed {
+
+            box-shadow:
+                0 2px 0 #f1ab42,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* G */
+
+        .key-g {
+
+            box-shadow:
+                0 10px 0 #ff670f,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-g.pressed {
+
+            box-shadow:
+                0 2px 0 #c92f00,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* X */
+
+        .key-x {
+
+            box-shadow:
+                0 10px 0 #2ea54c,
+                0 18px 25px rgba(0,0,0,0.14);
+        }
+
+
+        .key-x.pressed {
+
+            box-shadow:
+                0 2px 0 #387c56,
+                0 7px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* ========================================
+           키캡 내부
+        ======================================== */
+
+        .key-face {
+
+            position: relative;
+
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+            border-radius: inherit;
+        }
+
+
+        /* ========================================
+           이미지
+        ======================================== */
+
+        .character {
+
+            display: block;
+
+            /*
+             * 키캡보다 아주 조금 크게 해서
+             * 눌렀을 때 빈틈이 생기지 않도록 한다.
+             */
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            pointer-events: none;
+        }
+
+
+        /* ========================================
+           키캡에 적힌 영어
+        ======================================== */
+
+        .key-label {
+
+            position: absolute;
+
+            left: 15px;
+            bottom: 8px;
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            text-shadow:
+                0 3px 4px rgb(0, 0, 0);
+
+            text-stroke:
+                3px rgba(0,0,0,0.3);
+
+            pointer-events: none;
+        }
+
+
+        /* ========================================
+           클릭 순간 빛 효과
+        ======================================== */
+
+        .keycap.pressed::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: inherit;
+
+            background:
+                rgba(255,255,255,0.15);
+
+            pointer-events: none;
+
+            animation:
+                clickFlash 0.12s ease-out;
+        }
+
+
+        @keyframes clickFlash {
+
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+
+        /* ========================================
+           안내 문구
+        ======================================== */
+
+        .hint {
+
+            margin-top: 25px;
+
+            color: #888888;
+
+            font-size: 14px;
+
+            text-align: center;
+        }
+
+
+        /* ========================================
+           태블릿
+        ======================================== */
+
+        @media (max-width: 900px) {
+
+            .keyboard {
+
+                padding:
+                    25px;
+
+                gap: 12px;
+            }
+
+
+            .key-row {
+
+                gap: 12px;
+            }
+
+
+            .keycap {
+
+                width: 100px;
+                height: 100px;
+
+                border-radius: 18px;
+            }
+
+
+            .row-middle {
+
+                padding-left: 25px;
+            }
+
+        }
+
+
+        /* ========================================
+           모바일
+        ======================================== */
+
+        @media (max-width: 650px) {
+
+            body {
+
+                align-items: flex-start;
+
+                padding-top: 40px;
+                padding-bottom: 40px;
+            }
+
+
+            .title {
+
+                margin-bottom: 12px;
+            }
+
+
+            .subtitle {
+
+                margin-bottom: 30px;
+
+                font-size: 12px;
+            }
+
+
+            .keyboard {
+
+                width: 96vw;
+
+                padding:
+                    20px
+                    10px
+                    30px;
+
+                gap: 10px;
+
+                border-radius: 22px;
+            }
+
+
+            .key-row {
+
+                gap: 7px;
+            }
+
+
+            .keycap {
+
+                width:
+                    calc((100vw - 75px) / 5);
+
+                height:
+                    calc((100vw - 75px) / 5);
+
+                max-width: 80px;
+                max-height: 80px;
+
+                border-radius: 14px;
+
+                box-shadow:
+                    0 7px 0 #aaaaaa,
+                    0 12px 18px rgba(0,0,0,0.13);
+            }
+
+
+            .keycap.pressed {
+
+                transform:
+                    translateY(6px)
+                    scale(0.96);
+            }
+
+
+            .row-middle {
+
+                padding-left: 18px;
+            }
+
+
+            /*
+             * X는 중앙이므로
+             * 별도의 위치 조정 없음
+             */
+
+            .row-bottom {
+
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+
+            .key-label {
+
+                left: 6px;
+                bottom: 5px;
+
+                font-size: 9px;
+            }
+
+
+            .hint {
+
+                font-size: 11px;
+            }
+
+        }
+
+
+        /* ========================================
+           아주 작은 휴대폰
+        ======================================== */
+
+        @media (max-width: 400px) {
+
+            .keyboard {
+
+                padding-left: 7px;
+                padding-right: 7px;
+            }
+
+
+            .key-row {
+
+                gap: 5px;
+            }
+
+
+            .keycap {
+
+                width:
+                    calc((100vw - 55px) / 5);
+
+                height:
+                    calc((100vw - 55px) / 5);
+            }
+
+
+            .row-middle {
+
+                padding-left: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="site">
+
+
+        <!-- ====================================
+             제목
+        ===================================== -->
+
+        <h1 class="title">
+            황기군을 눌러보자!!
+        </h1>
+
+
+        <p class="subtitle">
+            기사단의 심신 안정을 책임지는 황기군 키캡
+        </p>
+
+
+        <!-- ====================================
+             키보드
+        ===================================== -->
+
+        <section class="keyboard">
+
+
+            <!-- =================================
+                 첫 번째 줄
+                 Q W E R T
+            ================================== -->
+
+            <div class="key-row row-top">
+
+
+                <!-- Q -->
+
+                <button
+                    class="keycap key-q"
+                    data-key="q"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/q.png"
+                            alt="q"
+                        >
+
+                        <span class="key-label">
+                            q
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- W -->
+
+                <button
+                    class="keycap key-w"
+                    data-key="w"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/w.png"
+                            alt="w"
+                        >
+
+                        <span class="key-label">
+                            w
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- E -->
+
+                <button
+                    class="keycap key-e"
+                    data-key="e"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/e.png"
+                            alt="e"
+                        >
+
+                        <span class="key-label">
+                            e
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- R -->
+
+                <button
+                    class="keycap key-r"
+                    data-key="r"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/r.png"
+                            alt="r"
+                        >
+
+                        <span class="key-label">
+                            r
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- T -->
+
+                <button
+                    class="keycap key-t"
+                    data-key="t"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/t.png"
+                            alt="t"
+                        >
+
+                        <span class="key-label">
+                            t
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================
+                 두 번째 줄
+                 A S D F G
+            ================================== -->
+
+            <div class="key-row row-middle">
+
+
+                <!-- A -->
+
+                <button
+                    class="keycap key-a"
+                    data-key="a"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/a.png"
+                            alt="a"
+                        >
+
+                        <span class="key-label">
+                            a
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- S -->
+
+                <button
+                    class="keycap key-s"
+                    data-key="s"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/s.png"
+                            alt="s"
+                        >
+
+                        <span class="key-label">
+                            s
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- D -->
+
+                <button
+                    class="keycap key-d"
+                    data-key="d"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/d.png"
+                            alt="d"
+                        >
+
+                        <span class="key-label">
+                            d
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- F -->
+
+                <button
+                    class="keycap key-f"
+                    data-key="f"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/f.png"
+                            alt="f"
+                        >
+
+                        <span class="key-label">
+                            f
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+                <!-- G -->
+
+                <button
+                    class="keycap key-g"
+                    data-key="g"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/g.png"
+                            alt="g"
+                        >
+
+                        <span class="key-label">
+                            g
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================
+                 세 번째 줄
+                 X 하나만 중앙
+            ================================== -->
+
+            <div class="key-row row-bottom">
+
+
+                <!-- X -->
+
+                <button
+                    class="keycap key-x"
+                    data-key="x"
+                    type="button"
+                >
+
+                    <div class="key-face">
+
+                        <img
+                            class="character"
+                            src="images/x.png"
+                            alt="x"
+                        >
+
+                        <span class="key-label">
+                            x
+                        </span>
+
+                    </div>
+
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+        <p class="hint">
+
+            click a key or press
+            q · w · e · r · t · a · s · d · f · g · x
+
+        </p>
+
+
+    </main>
+
+
+    <script>
+
+
+        /* ========================================
+           사운드 파일
+        ======================================== */
+
+        const sounds = [
+
+            "sounds/click03.mp3",
+            "sounds/click04.mp3",
+            "sounds/click05.mp3"
+
+        ];
+
+
+        /* ========================================
+           키캡
+        ======================================== */
+
+        const keycaps =
+            document.querySelectorAll(".keycap");
+
+
+        /* ========================================
+           랜덤 사운드
+        ======================================== */
+
+        function playClickSound() {
+
+            const randomIndex =
+                Math.floor(
+                    Math.random() * sounds.length
+                );
+
+
+            const sound =
+                new Audio(
+                    sounds[randomIndex]
+                );
+
+
+            sound.volume = 0.7;
+
+
+            sound.play().catch(error => {
+
+                console.log(
+                    "sound playback failed:",
+                    error
+                );
+
+            });
+
+        }
+
+
+        /* ========================================
+           키캡 누르기
+        ======================================== */
+
+        function pressKey(keycap) {
+
+            if (!keycap) {
+                return;
+            }
+
+
+            keycap.classList.add("pressed");
+
+
+            playClickSound();
+
+
+            setTimeout(() => {
+
+                keycap.classList.remove("pressed");
+
+            }, 90);
+
+        }
+
+
+        /* ========================================
+           마우스 / 터치
+        ======================================== */
+
+        keycaps.forEach(keycap => {
+
+            keycap.addEventListener(
+                "pointerdown",
+                event => {
+
+                    event.preventDefault();
+
+                    pressKey(keycap);
+
+                }
+            );
+
+        });
+
+
+        /* ========================================
+           실제 키보드 입력
+        ======================================== */
+
+        document.addEventListener(
+            "keydown",
+            event => {
+
+                if (event.repeat) {
+                    return;
+                }
+
+
+                const key =
+                    event.key.toLowerCase();
+
+
+                const keycap =
+                    document.querySelector(
+                        `.keycap[data-key="${key}"]`
+                    );
+
+
+                if (keycap) {
+
+                    pressKey(keycap);
+
+                }
+
+            }
+        );
+
+
+        /* ========================================
+           키보드에서 손을 뗐을 때
+        ======================================== */
+
+        document.addEventListener(
+            "keyup",
+            event => {
+
+                const key =
+                    event.key.toLowerCase();
+
+
+                const keycap =
+                    document.querySelector(
+                        `.keycap[data-key="${key}"]`
+                    );
+
+
+                if (keycap) {
+
+                    keycap.classList.remove(
+                        "pressed"
+                    );
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>
